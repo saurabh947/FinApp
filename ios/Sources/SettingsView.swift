@@ -28,6 +28,10 @@ struct SettingsView: View {
                         }
                         .pickerStyle(.segmented)
                     }
+#if LAB
+
+                    labRow(p)
+#endif
                 }
                 .padding(16)
             }
@@ -51,4 +55,27 @@ struct SettingsView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 16).fill(p.surface))
     }
+#if LAB
+
+    /// FinApp Lab only: opens the Lab screen. Styled like the setting cards above.
+    private func labRow(_ p: Palette) -> some View {
+        NavigationLink(value: Route.lab) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Lab").font(.headline).fontWeight(.semibold).foregroundColor(p.onSurface)
+                    Text("Crash Lab and exits for QA runs").font(.caption).foregroundColor(p.onSurfaceVariant)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(p.onSurfaceVariant)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 16).fill(p.surface))
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+    }
+#endif
 }

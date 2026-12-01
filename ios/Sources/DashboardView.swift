@@ -38,6 +38,9 @@ struct DashboardView: View {
                 case .add(let type): AddTransactionView(initialType: type)
                 case .settings: SettingsView()
                 case .detail(let id): TransactionDetailView(transactionId: id)
+#if LAB
+                case .lab: LabView()
+#endif
                 }
             }
             .onAppear { AppLog.screen("Dashboard") }

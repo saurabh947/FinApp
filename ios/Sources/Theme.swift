@@ -78,6 +78,9 @@ enum Route: Hashable {
     case add(TransactionType)
     case settings
     case detail(Int)
+#if LAB
+    case lab
+#endif
 }
 
 extension View {

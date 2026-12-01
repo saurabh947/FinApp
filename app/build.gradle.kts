@@ -15,6 +15,9 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        // Probe builds flip this on to request a runtime permission at launch.
+        buildConfigField("boolean", "ASK_PERMISSION_AT_LAUNCH", "false")
+
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -27,6 +30,17 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+
+        // QA permission-probe build (app id com.finapp.permprobe): a debug build that
+        // asks for notification permission at launch, so a fresh install starts on the
+        // Android permission dialog. Extra permissions live in app/src/permprobe/.
+        create("permprobe") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".permprobe"
+            versionNameSuffix = "-permprobe"
+            buildConfigField("boolean", "ASK_PERMISSION_AT_LAUNCH", "true")
+            matchingFallbacks += listOf("debug")
         }
     }
 
@@ -41,6 +55,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

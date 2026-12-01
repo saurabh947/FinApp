@@ -1,5 +1,8 @@
 package com.finapp.ui
 
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +19,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -30,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.finapp.BuildConfig
 import com.finapp.data.Currency
 import com.finapp.data.SettingsRepository
 import com.finapp.data.ThemeMode
@@ -103,6 +108,36 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
                     }
                 }
             }
+
+            // Permission-probe build only; normal FinApp builds never show this card.
+            if (BuildConfig.ASK_PERMISSION_AT_LAUNCH) {
+                CameraAccessSection()
+            }
+        }
+    }
+}
+
+/**
+ * Asks for camera access on tap, so a permission-probe run can meet Android's permission
+ * dialog in the middle of a session as well as at launch.
+ */
+@Composable
+private fun CameraAccessSection() {
+    val askCamera = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        AppLog.event("Camera permission granted=$granted")
+    }
+
+    SettingSection(
+        title = "Camera",
+        subtitle = "Permission probe build: shows Android's camera permission dialog"
+    ) {
+        OutlinedButton(
+            onClick = { askCamera.launch(Manifest.permission.CAMERA) },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Request camera access")
         }
     }
 }

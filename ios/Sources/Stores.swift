@@ -130,9 +130,9 @@ final class TransactionStore: ObservableObject {
     private var nextId: Int = 34
 #endif
 
-    func add(title: String, amount: Double, category: Category, date: Date, type: TransactionType) {
+    func add(title: String, amount: Double, category: Category, date: Date, type: TransactionType, notes: String = "") {
         transactions.append(
-            Transaction(id: nextId, title: title, category: category, amount: amount, date: date, type: type)
+            Transaction(id: nextId, title: title, category: category, amount: amount, date: date, type: type, notes: notes)
         )
         nextId += 1
         AppLog.event("Transaction added: \(type.rawValue) \"\(title)\" \(amount)")
